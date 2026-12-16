@@ -1,3 +1,5 @@
+import {Link} from 'react-dom'
+
 export default function Header() {
   return (
     <header className="sticky top-0 z-20 bg-[var(--bg)]">
@@ -19,7 +21,8 @@ export default function Header() {
           </div>
         </div>
         <button aria-label="Զամբյուղ" className="text-2xl">🧺</button>
-        <button className="hidden sm:block border border-[var(--brand)] text-[var(--brand)] rounded-full px-5 h-10 font-medium">Մուտք</button>
+        <a href="/login"><button className="hidden sm:block border border-[var(--brand)] text-[var(--brand)] rounded-full px-5 h-10 font-medium">Մուտք</button>
+        </a>
         <button className="hidden sm:block bg-[var(--brand)] text-white rounded-full px-5 h-10 font-medium whitespace-nowrap">
           Տեղադրել հայտարարություն
         </button>
