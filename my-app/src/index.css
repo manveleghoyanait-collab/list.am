@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #fff;
+  --fg: #111;
+  --muted: #6b7280;
+  --soft: #f3f4f6;
+  --card: #f4f4f5;
+  --brand: #1677ff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16171a;
+    --fg: #f3f4f6;
+    --muted: #9ca3af;
+    --soft: #24262b;
+    --card: #24262b;
+  }
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Noto Sans Armenian', 'Noto Sans', system-ui, sans-serif;
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
