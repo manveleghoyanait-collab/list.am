@@ -11,7 +11,7 @@ export default function TopBar() {
           </a>
         </nav>
         <div className="hidden md:flex items-center gap-5">
-          <a href="#">Տեղեկանք</a>
+          <a href="/texekanq">Տեղեկանք</a>
           <a href="#">Հետադարձ կապ</a>
           <span className="w-4 h-3 bg-gradient-to-b from-red-600 via-blue-700 to-orange-400" />
         </div>
