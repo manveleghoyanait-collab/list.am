@@ -5,7 +5,7 @@ export default function TopBar() {
         <nav className="flex items-center gap-5 overflow-x-auto whitespace-nowrap no-scrollbar">
           <a href="#" className="bg-white/15 rounded-full px-3 py-1 font-medium">Ստեղծել ձեր խանութը</a>
           <a href="#">Նույնականացում</a>
-          <a href="#">List Առաքում</a>
+          <a href="/araqum">List Առաքում</a>
           <a href="#" className="flex items-center gap-1.5">
             List Գովազդ <span className="bg-pink-500 text-[10px] rounded-full px-1.5">նոր</span>
           </a>
