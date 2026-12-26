@@ -4,7 +4,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-20 bg-[var(--bg)]">
       <div className="max-w-[1300px] mx-auto px-4 py-3 flex items-center gap-3">
-        <a href="#" className="flex items-center gap-1.5 shrink-0">
+        <a href="/" className="flex items-center gap-1.5 shrink-0">
           <span className="w-11 h-11 rounded-full bg-[var(--brand)] grid place-items-center text-white text-xl">✿</span>
           <span className="text-4xl font-light tracking-tight">list</span>
         </a>

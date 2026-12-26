@@ -1,3 +1,6 @@
+import { useEffect, useState } from "react";
+import { onAuthStateChanged, signInWithPopup, signOut } from "firebase/auth";
+import { auth, googleProvider } from "./firebase";
 import { FaFacebookF, FaVk, FaYandex, FaAt } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
 import { BsPatchCheckFill } from "react-icons/bs";
@@ -16,6 +19,53 @@ const field =
 const button = "w-full rounded-[10px] text-lg font-medium transition hover:brightness-95";
 
 export default function Login() {
+  const [user, setUser] = useState(null);
+  const [error, setError] = useState("");
+
+  // Հետևում է՝ օգտատերը մուտք գործած է, թե ոչ
+  useEffect(() => onAuthStateChanged(auth, setUser), []);
+
+  const handleGoogleLogin = async () => {
+    setError("");
+    try {
+      await signInWithPopup(auth, googleProvider);
+    } catch (err) {
+      // Եթե օգտատերն ինքն է փակել պատուհանը, սխալ ցույց չենք տալիս
+      if (
+        err.code === "auth/popup-closed-by-user" ||
+        err.code === "auth/cancelled-popup-request"
+      ) return;
+      console.error(err);
+      setError(`Մուտքը չհաջողվեց (${err.code})`);
+    }
+  };
+
+  if (user) {
+    return (
+      <main className="min-h-screen bg-white px-4 py-14">
+        <div className="mx-auto w-full max-w-[475px] text-center">
+          {user.photoURL && (
+            <img
+              src={user.photoURL}
+              alt=""
+              referrerPolicy="no-referrer"
+              className="mx-auto mb-4 size-20 rounded-full"
+            />
+          )}
+          <h1 className="text-2xl font-bold">{user.displayName}</h1>
+          <p className="mb-6 text-gray-500">{user.email}</p>
+          <button
+            type="button"
+            onClick={() => signOut(auth)}
+            className={`${button} h-[55px] bg-blue-50 text-[#0077ff]`}
+          >
+            Դուրս գալ
+          </button>
+        </div>
+      </main>
+    );
+  }
+
   return (
     <main className="min-h-screen bg-white px-4 py-14">
       <div className="mx-auto w-full max-w-[475px] text-center">
@@ -67,12 +117,15 @@ export default function Login() {
               key={name}
               type="button"
               aria-label={name}
-              className={`flex size-[50px] items-center justify-center rounded-full ${style}`}
+              onClick={name === "Google" ? handleGoogleLogin : undefined}
+              className={`flex size-[50px] cursor-pointer items-center justify-center rounded-full ${style}`}
             >
               <Icon />
             </button>
           ))}
         </div>
+
+        {error && <p role="alert" className="mt-4 text-red-600">{error}</p>}
 
         <p className="mb-4 mt-8 text-lg">Դեռ գրանցված չե՞ք</p>
 
